@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DealLedger — Black Friday deals, checked not hyped</title>
+<meta name="description" content="A Black Friday and Cyber Monday deal finder with checked prices, honest verdicts and working filters.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <p class="brand">DealLedger</p>
+    <h1>Black Friday deals, checked not hyped.</h1>
+    <p class="lede">Every price below was read at its store or in a dated deals source on 27 Nov 2026. Each deal carries a verdict, so a true low stands apart from a routine or inflated sale.</p>
+    <div id="stats" class="stats"></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="list-view">
+    <form class="controls" id="controls">
+      <label class="field grow">
+        <span>Search deals</span>
+        <input id="search" type="search" placeholder="Try “Beats”, “TV” or “vacuum”" autocomplete="off">
+      </label>
+      <label class="field">
+        <span>Category</span>
+        <select id="category"></select>
+      </label>
+      <label class="field">
+        <span>Store</span>
+        <select id="store"></select>
+      </label>
+      <label class="field">
+        <span>Verdict</span>
+        <select id="verdict">
+          <option value="All">Any verdict</option>
+          <option value="new-low">New low</option>
+          <option value="strong">Strong price</option>
+          <option value="routine">Routine sale</option>
+          <option value="inflated">Inflated sale</option>
+        </select>
+      </label>
+      <label class="field">
+        <span>Min discount <output id="discount-value">0%+</output></span>
+        <input id="discount" type="range" min="0" max="70" step="5" value="0">
+      </label>
+      <label class="field">
+        <span>Sort by</span>
+        <select id="sort">
+          <option value="score">Best score</option>
+          <option value="discount">Biggest % off</option>
+          <option value="saved">Biggest $ saved</option>
+          <option value="price">Lowest price</option>
+        </select>
+      </label>
+      <button id="reset" type="button">Reset filters</button>
+    </form>
+
+    <p id="count" class="count" role="status"></p>
+    <div id="grid" class="grid"></div>
+
+    <section class="how">
+      <h2>How the verdicts work</h2>
+      <div class="how-grid">
+        <p><strong>New low</strong> — the checked price beats the usual price by a wide margin with store evidence behind it.</p>
+        <p><strong>Strong price</strong> — a deep, well-evidenced cut worth acting on while stock lasts.</p>
+        <p><strong>Routine sale</strong> — a real but modest cut; fine if you already wanted the product.</p>
+        <p><strong>Inflated sale</strong> — the “saving” rests on a usual price that looks padded, so the score drops.</p>
+      </div>
+      <p class="fineprint">Scores blend the discount size with the verdict, so an inflated sale cannot outrank a smaller true low. Prices can change after checking; the store page has the final word.</p>
+    </section>
+  </section>
+
+  <section id="detail" hidden></section>
+</main>
+
+<footer class="wrap foot">
+  <p>DealLedger · Prices checked 27 Nov 2026 · Confirm on the store page before paying.</p>
+</footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
